@@ -55,6 +55,29 @@
   .card h3{font-weight:400;font-size:24px;line-height:1.2;margin-bottom:8px}
   .card p{font-size:14px;color:var(--muted)}
 
+
+  /* App */
+  .app{padding:96px 0;background:#1f3b30;color:#e3f4ea}
+  .app .eyebrow{color:#9fd8bd;display:flex;align-items:center;gap:10px}
+  .soon{display:inline-block;background:#cfe8dc;color:#163a2b;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:600;letter-spacing:.04em}
+  .app h2{font-weight:300;font-size:clamp(32px,4.4vw,52px);line-height:1.1;max-width:760px;margin-bottom:16px}
+  .app .lead{color:#b9d6c8;max-width:640px;font-size:17px}
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:48px 0 56px;counter-reset:s}
+  .steps li{counter-increment:s;border-top:1px solid rgba(207,232,220,.25);padding-top:18px;color:#b9d6c8;font-size:15px}
+  .steps li::before{content:"0" counter(s);display:block;font-size:13px;color:#9fd8bd;margin-bottom:10px}
+  .steps b{display:block;color:#fff;font-weight:500;font-size:18px;margin-bottom:6px}
+  .app-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .app-card{background:#fff;color:var(--ink);border-radius:18px;padding:28px}
+  .app-ic{width:52px;height:52px;border-radius:14px;background:var(--mint);display:grid;place-items:center;margin-bottom:22px}
+  .app-ic svg{width:28px;height:28px;fill:none;stroke:#1f5a43;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .app-card h3{font-weight:500;font-size:21px;line-height:1.2;margin-bottom:8px}
+  .app-card p{color:var(--muted);font-size:15px}
+  .app-card q{display:block;color:#1f5a43;font-size:15px;margin-top:14px;quotes:"«" "»"}
+  .app-note{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;margin-top:40px;padding:24px 28px;border:1px solid rgba(207,232,220,.25);border-radius:18px;color:#b9d6c8;font-size:15px}
+  .app-note b{color:#fff;font-weight:500}
+  .app-note .btn{white-space:nowrap}
+  @media (max-width:860px){.steps,.app-grid{grid-template-columns:1fr}.steps{gap:24px}.app-note{grid-template-columns:1fr}.app{padding:72px 0}}
+
   /* AI block */
   .who{padding:88px 0;background:#f4f8f6}
   .who h2{font-weight:400;font-size:clamp(28px,3.4vw,40px);line-height:1.2;max-width:640px;margin-bottom:40px}
@@ -131,6 +154,7 @@
     </a>
     <nav class="menu" id="menu">
       <a href="#features">Можливості</a>
+      <a href="#app">Додаток</a>
       <a href="#who">Для кого</a>
       <a href="#ai">Пристрій</a>
       <a href="#faq">FAQ</a>
@@ -187,8 +211,48 @@
         <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDAwIj48cmVjdCB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2Y2ZDllMiIvPgo8Y2lyY2xlIGN4PSI1MjAiIGN5PSIzNDAiIHI9IjEzMCIgZmlsbD0iI2ZiZTllZiIvPgo8cGF0aCBkPSJNMjAwIDIzMCB2LTMwIGExMDAgMTAwIDAgMCAxIDIwMCAwIHYzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWYzYjMwIiBzdHJva2Utd2lkdGg9IjE2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHJlY3QgeD0iMTcyIiB5PSIyMTUiIHdpZHRoPSI1NiIgaGVpZ2h0PSI5NSIgcng9IjI0IiBmaWxsPSIjMWYzYjMwIi8+PHJlY3QgeD0iMzcyIiB5PSIyMTUiIHdpZHRoPSI1NiIgaGVpZ2h0PSI5NSIgcng9IjI0IiBmaWxsPSIjMWYzYjMwIi8+CjxyZWN0IHg9IjE4NiIgeT0iMjMwIiB3aWR0aD0iMjgiIGhlaWdodD0iNjUiIHJ4PSIxMiIgZmlsbD0iIzJmN2E1YiIvPjxyZWN0IHg9IjM4NiIgeT0iMjMwIiB3aWR0aD0iMjgiIGhlaWdodD0iNjUiIHJ4PSIxMiIgZmlsbD0iIzJmN2E1YiIvPgo8ZyBmaWxsPSIjYzk3MDhmIj48cmVjdCB4PSIyMTQiIHk9IjMzMi41IiB3aWR0aD0iNyIgaGVpZ2h0PSIxNS4wIiByeD0iMy41Ii8+PHJlY3QgeD0iMjI3IiB5PSIzMjUuMCIgd2lkdGg9IjciIGhlaWdodD0iMzAuMCIgcng9IjMuNSIvPjxyZWN0IHg9IjI0MCIgeT0iMzMwLjAiIHdpZHRoPSI3IiBoZWlnaHQ9IjIwLjAiIHJ4PSIzLjUiLz48cmVjdCB4PSIyNTMiIHk9IjMxNy41IiB3aWR0aD0iNyIgaGVpZ2h0PSI0NS4wIiByeD0iMy41Ii8+PHJlY3QgeD0iMjY2IiB5PSIzMTAuMCIgd2lkdGg9IjciIGhlaWdodD0iNjAuMCIgcng9IjMuNSIvPjxyZWN0IHg9IjI3OSIgeT0iMzIyLjUiIHdpZHRoPSI3IiBoZWlnaHQ9IjM1LjAiIHJ4PSIzLjUiLz48cmVjdCB4PSIyOTIiIHk9IjMwNS4wIiB3aWR0aD0iNyIgaGVpZ2h0PSI3MC4wIiByeD0iMy41Ii8+PHJlY3QgeD0iMzA1IiB5PSIzMTUuMCIgd2lkdGg9IjciIGhlaWdodD0iNTAuMCIgcng9IjMuNSIvPjxyZWN0IHg9IjMxOCIgeT0iMzI1LjAiIHdpZHRoPSI3IiBoZWlnaHQ9IjMwLjAiIHJ4PSIzLjUiLz48cmVjdCB4PSIzMzEiIHk9IjMxMi41IiB3aWR0aD0iNyIgaGVpZ2h0PSI1NS4wIiByeD0iMy41Ii8+PHJlY3QgeD0iMzQ0IiB5PSIzMjAuMCIgd2lkdGg9IjciIGhlaWdodD0iNDAuMCIgcng9IjMuNSIvPjxyZWN0IHg9IjM1NyIgeT0iMzMwLjAiIHdpZHRoPSI3IiBoZWlnaHQ9IjIwLjAiIHJ4PSIzLjUiLz48cmVjdCB4PSIzNzAiIHk9IjMyMi41IiB3aWR0aD0iNyIgaGVpZ2h0PSIzNS4wIiByeD0iMy41Ii8+PHJlY3QgeD0iMzgzIiB5PSIzMzIuNSIgd2lkdGg9IjciIGhlaWdodD0iMTUuMCIgcng9IjMuNSIvPjwvZz48L3N2Zz4=" alt="Аудіодоступ">
         <div class="tag">Радіо й аудіокниги</div>
         <h3>Нове життя з аудіокнигами та радіо</h3>
-        <p>Аудіокниги та улюблені радіостанції — на голосову команду</p>
+        <p>Понад 7000 аудіокниг від нашого партнера «Читанка» — безкоштовно, а також улюблені радіостанції. Усе вмикається голосом.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="app" id="app">
+  <div class="wrap">
+    <div class="eyebrow">Додаток STM AI для Android <span class="soon">НЕЗАБАРОМ</span></div>
+    <h2>Колонка, яка керує вашим телефоном</h2>
+    <p class="lead">Підключіть колонку до Android-телефона з додатком STM AI — і телефон стане доступним голосом. Не треба шукати кнопки на екрані: просто скажіть колонці, що потрібно зробити.</p>
+
+    <ol class="steps">
+      <li><b>Встановіть додаток</b>STM AI на телефон з Android — це можуть зробити рідні.</li>
+      <li><b>З'єднайте з колонкою</b>Через домашній Wi‑Fi, з підтвердженням великою кнопкою.</li>
+      <li><b>Говоріть з колонкою</b>Телефон може лежати поруч — усе відбувається голосом.</li>
+    </ol>
+
+    <div class="app-grid">
+      <article class="app-card">
+        <div class="app-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h2M17 4h2a2 2 0 0 1 2 2v2M21 16v2a2 2 0 0 1-2 2h-2M7 20H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3.5"/></svg></div>
+        <h3>Розпізнавання предметів</h3>
+        <p>Наведіть камеру телефона на річ — колонка скаже, що перед вами.</p>
+        <q>Що я тримаю в руці?</q>
+      </article>
+      <article class="app-card">
+        <div class="app-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></svg></div>
+        <h3>YouTube голосом</h3>
+        <p>Улюблені пісні, передачі та лекції — знайдуться на телефоні, а звучатимуть із колонки.</p>
+        <q>Увімкни на YouTube українські пісні</q>
+      </article>
+      <article class="app-card">
+        <div class="app-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.3-2.1 1.4a11 11 0 0 0 5.1 5.1l1.4-2.1 4.3 1.6V17a3 3 0 0 1-3 3A15.5 15.5 0 0 1 2 6.5a3 3 0 0 1 3-3z"/></svg></div>
+        <h3>Дзвінки контактам</h3>
+        <p>Назвіть людину — телефон сам набере її номер із ваших контактів.</p>
+        <q>Подзвони доньці</q>
+      </article>
+    </div>
+
+    <div class="app-note">
+      <p><b>Додаток зараз у розробці і буде лише для Android.</b> Щоб керувати телефоном замість вас, він використовує спеціальні можливості Android (Accessibility). Фото для розпізнавання не зберігаються.</p>
+      <a href="#preorder" class="btn btn-light">Повідомити про вихід</a>
     </div>
   </div>
 </section>
@@ -200,7 +264,7 @@
     <div class="who-grid">
       <div class="who-card"><div class="who-ic">👁️‍🗨️</div><h3>Незрячим і слабозорим</h3><p>Усе керування — голосом і на дотик. Не потрібен екран чи смартфон.</p></div>
       <div class="who-card"><div class="who-ic">🧓</div><h3>Літнім людям</h3><p>Одна велика кнопка замість складних меню. Розібратися може кожен.</p></div>
-      <div class="who-card"><div class="who-ic">🤝</div><h3>Родинам, які піклуються</h3><p>Корисний подарунок для батьків і бабусь з дідусями, який дає їм більше самостійності.</p></div>
+      <div class="who-card"><div class="who-ic">🤝</div><h3>Родинам, які піклуються</h3><p>Корисний подарунок для батьків і бабусь з дідусями, який дає їм більше самостійності. Ви налаштовуєте телефон один раз — далі близька людина користується ним голосом.</p></div>
     </div>
   </div>
 </section>
@@ -234,7 +298,23 @@
     </details>
     <details>
       <summary>Які можливості пристрою?</summary>
-      <p>Зараз помічник уміє: голосовий пошук, таймер, будильник, увімкнення радіостанцій, аудіокниги. Розпізнавання предметів з'явиться в наступних, вдосконалених моделях.</p>
+      <p>Сама колонка вміє: голосовий пошук, таймер, будильник, увімкнення радіостанцій, аудіокниги. Разом із <a href="#app" style="text-decoration:underline">додатком STM AI для Android</a> (незабаром) додадуться розпізнавання предметів камерою телефона, YouTube голосом і дзвінки контактам.</p>
+    </details>
+    <details>
+      <summary>Як отримати безкоштовні аудіокниги?</summary>
+      <p>Ми співпрацюємо з додатком «Читанка», де понад 7000 аудіокниг. Якщо у вас ще немає акаунта — не хвилюйтеся: ми зв'яжемося з вами, ви назвете свою електронну пошту, і ми самі зареєструємо на неї акаунт. Після цього аудіокниги доступні безкоштовно, а вмикати їх можна голосом на колонці.</p>
+    </details>
+    <details>
+      <summary>Чи потрібен смартфон?</summary>
+      <p>Ні. Основні функції колонка виконує сама — потрібен лише Wi‑Fi. Android-телефон із додатком STM AI знадобиться тільки для додаткових можливостей: розпізнавання предметів, YouTube і дзвінків.</p>
+    </details>
+    <details>
+      <summary>Чи працюватиме додаток з iPhone?</summary>
+      <p>Поки ні — додаток створюється лише для телефонів з Android. Сама колонка працює без телефона.</p>
+    </details>
+    <details>
+      <summary>Чи безпечно давати додатку доступ до телефона?</summary>
+      <p>Додаток просить дозвіл на спеціальні можливості Android (Accessibility) — так само, як програми екранного доступу для незрячих. Він потрібен, щоб натискати на екрані замість вас за вашою голосовою командою. Фото для розпізнавання предметів не зберігаються.</p>
     </details>
     <details>
       <summary>Як швидко отримати відповідь?</summary>
