@@ -2,6 +2,10 @@
 media:
   input: assets/uploads
   output: /uploads
+  # Кирилиця й пробіли в назвах файлів ламають посилання, тому назву дає редактор
+  rename: random
+  maxsize: 20MB
+  extensions: [jpg, jpeg, png, webp, svg, mp3]
 
 content:
   - name: blog
@@ -10,9 +14,8 @@ content:
     path: content/blog
     exclude: [_index.md]
     subfolders: false
-    filename:
-      template: '{primary}.md'
-      field: create
+    # Редактор не вміє робити назву файлу з кирилиці, тому є окреме поле
+    filename: '{fields.slug}.md'
     view:
       primary: title
       fields: [title, categories, date, draft]
@@ -22,6 +25,14 @@ content:
         label: Заголовок
         type: string
         required: true
+      - name: slug
+        label: Адреса статті
+        description: "Латиницею, слова через дефіс. Наприклад: yak-obraty-radio. Після публікації не змінюйте, бо старі посилання перестануть працювати."
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: "Тільки малі латинські літери, цифри й дефіс. Наприклад: yak-obraty-radio"
       - name: description
         label: Короткий опис
         description: Одне-два речення. Видно у списку статей, у Google і в соцмережах.
