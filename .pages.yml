@@ -44,7 +44,7 @@ content:
             - Історії користувачів
       - name: cover
         label: Обкладинка
-        description: Горизонтальне фото JPG, PNG або WebP, від 1200 пікселів завширшки.
+        description: Горизонтальне фото JPG, PNG або WebP, від 1200 пікселів завширшки, до 10 МБ.
         type: image
       - name: cover_alt
         label: Опис обкладинки
@@ -52,6 +52,7 @@ content:
         type: string
       - name: audio
         label: Аудіоверсія (MP3)
+        description: До 20 МБ. Через файл понад 25 МБ сайт не оновиться.
         type: file
       - name: author
         label: Автор

@@ -24,3 +24,14 @@ enableRobotsTXT = true
 
 [params]
   description = "Голосовий помічник для незрячих, слабозорих і літніх людей"
+
+# Завантажені файли доступні і для стискання, і за прямим посиланням
+[[module.mounts]]
+  source = "static"
+  target = "static"
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+[[module.mounts]]
+  source = "assets/uploads"
+  target = "static/uploads"
