@@ -8,6 +8,7 @@
 <title>{{ $title }} · STM AI</title>
 <meta name="description" content="{{ $desc }}">
 <link rel="canonical" href="{{ .Permalink }}">
+{{ if and (eq .Kind "section") (not .RegularPages) }}<meta name="robots" content="noindex">{{ end }}
 {{- $og := "" }}
 {{- with .Params.cover }}{{ with resources.Get (strings.TrimPrefix "/" .) }}{{ if in (slice "jpeg" "png" "webp") .MediaType.SubType }}{{ $og = (. | images.Filter images.AutoOrient).Fill "1200x630 jpg q85" }}{{ end }}{{ end }}{{ end }}
 {{- if not $og }}{{ $og = (resources.Get "uploads/prystriy.webp").Fill "1200x630 jpg q85" }}{{ end }}
@@ -45,7 +46,7 @@
       <a href="/#who">Для кого</a>
       <a href="/#ai">Пристрій</a>
       <a href="/#faq">FAQ</a>
-      <a href="/blog/"{{ if eq .Type "blog" }} aria-current="true"{{ end }}>Блог</a>
+      {{ if where site.RegularPages "Type" "blog" }}<a href="/blog/"{{ if eq .Type "blog" }} aria-current="true"{{ end }}>Блог</a>{{ end }}
       <a href="/#preorder" class="cta-top">Передзамовлення</a>
     </nav>
   </div>

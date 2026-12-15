@@ -180,7 +180,7 @@
       <a href="#who">Для кого</a>
       <a href="#ai">Пристрій</a>
       <a href="#faq">FAQ</a>
-      <a href="/blog/">Блог</a>
+      {{ if where site.RegularPages "Type" "blog" }}<a href="/blog/">Блог</a>{{ end }}
     </nav>
     <a href="#preorder" class="cta-top">Передзамовлення</a>
     <button class="burger" aria-label="Меню" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
