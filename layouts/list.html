@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="wrap list">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+  {{ partial "rubrics.html" . }}
+  {{ $p := .Paginate .RegularPages.ByDate.Reverse }}
+  {{ range $p.Pages }}{{ partial "post-row.html" . }}{{ else }}<p class="lead">Тут поки немає статей.</p>{{ end }}
+  {{ if gt $p.TotalPages 1 }}
+  <nav class="pager" aria-label="Сторінки">
+    {{ with $p.Prev }}<a href="{{ .URL }}" rel="prev">Новіші статті</a>{{ end }}
+    <span>Сторінка {{ $p.PageNumber }} з {{ $p.TotalPages }}</span>
+    {{ with $p.Next }}<a href="{{ .URL }}" rel="next">Давніші статті</a>{{ end }}
+  </nav>
+  {{ end }}
+</div>
+{{ end }}

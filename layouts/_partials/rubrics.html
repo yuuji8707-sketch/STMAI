@@ -1,0 +1,8 @@
+{{- with site.Taxonomies.categories }}
+<nav class="rubrics" aria-label="Рубрики">
+  <a href="/blog/"{{ if eq $.Kind "section" }} aria-current="page"{{ end }}>Усі статті</a>
+  {{- range .ByCount }}
+  <a href="{{ .Page.RelPermalink }}"{{ if eq $ .Page }} aria-current="page"{{ end }}>{{ .Page.Title }}</a>
+  {{- end }}
+</nav>
+{{- end }}

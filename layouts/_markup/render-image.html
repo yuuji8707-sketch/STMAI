@@ -1,0 +1,12 @@
+{{- $src := .Destination | safeURL -}}
+{{- $w := 0 }}{{ $h := 0 -}}
+{{- with resources.Get (strings.TrimPrefix "/" .Destination) -}}
+  {{- $img := . -}}
+  {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+    {{- $img = $img | images.Filter images.AutoOrient -}}
+    {{- $img = $img.Resize (printf "%dx webp q82" (math.Min 1400 $img.Width | int)) -}}
+    {{- $w = $img.Width }}{{ $h = $img.Height -}}
+  {{- end -}}
+  {{- $src = $img.RelPermalink -}}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with $w }} width="{{ . }}" height="{{ $h }}"{{ end }} loading="lazy">

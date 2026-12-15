@@ -1,0 +1,17 @@
+{{- /* Обкладинка: обертає за EXIF, стискає у webp. Параметри: page, width, class, lazy */ -}}
+{{- with .page.Params.cover -}}
+  {{- $alt := $.page.Params.cover_alt | default "" -}}
+  {{- $img := resources.Get (strings.TrimPrefix "/" .) -}}
+  {{- if $img -}}
+    {{- if in (slice "jpeg" "png" "webp") $img.MediaType.SubType -}}
+      {{- $img = $img | images.Filter images.AutoOrient -}}
+      {{- $w := math.Min $.width $img.Width | int -}}
+      {{- $img = $img.Resize (printf "%dx webp q82" $w) -}}
+      <img class="{{ $.class }}" src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $alt }}"{{ if $.lazy }} loading="lazy"{{ end }}>
+    {{- else -}}
+      <img class="{{ $.class }}" src="{{ $img.RelPermalink }}" alt="{{ $alt }}"{{ if $.lazy }} loading="lazy"{{ end }}>
+    {{- end -}}
+  {{- else -}}
+    <img class="{{ $.class }}" src="{{ . }}" alt="{{ $alt }}"{{ if $.lazy }} loading="lazy"{{ end }}>
+  {{- end -}}
+{{- end -}}

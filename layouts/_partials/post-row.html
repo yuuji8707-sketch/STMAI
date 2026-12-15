@@ -1,0 +1,8 @@
+<article class="row">
+  {{ with .Params.cover }}<a class="row-pic" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "cover.html" (dict "page" $ "width" 640 "class" "" "lazy" true) }}</a>{{ end }}
+  <div>
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    <p class="meta">{{ partial "meta.html" . }}</p>
+  </div>
+</article>

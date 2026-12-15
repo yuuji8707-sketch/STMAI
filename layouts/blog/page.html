@@ -1,0 +1,39 @@
+{{ define "head" }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<script type="application/ld+json">
+{{ dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" .Description "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "mainEntityOfPage" .Permalink "inLanguage" "uk" "publisher" (dict "@type" "Organization" "name" "STM AI") "author" (dict "@type" "Organization" "name" (.Params.author | default "STM AI")) | jsonify | safeJS }}
+</script>
+{{ end }}
+{{ define "main" }}
+<article class="post">
+  <header class="post-head">
+    <a class="back" href="/blog/">Усі статті</a>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+    <p class="meta">{{ partial "meta.html" . }} · {{ .ReadingTime }} хв читання{{ with .Params.author }} · {{ . }}{{ end }}</p>
+  </header>
+  {{ partial "cover.html" (dict "page" . "width" 1600 "class" "post-cover" "lazy" false) }}
+  <div class="post-body">
+    {{ with .Params.audio }}
+    {{ $src := . }}{{ with resources.Get (strings.TrimPrefix "/" .) }}{{ $src = .RelPermalink }}{{ end }}
+    <div class="listen"><p>Послухати статтю</p><audio controls preload="none" src="{{ $src }}" aria-label="Аудіоверсія статті"></audio></div>
+    {{ end }}
+    {{ .Content }}
+  </div>
+</article>
+<aside class="cta">
+  <div class="wrap">
+    <div>
+      <h2>Хочете таку колонку вдома?</h2>
+      <p>Залиште ім'я та номер телефону, і ми повідомимо про старт продажів.</p>
+    </div>
+    <a class="btn" href="/#preorder">Зробити передзамовлення</a>
+  </div>
+</aside>
+{{ with first 2 (where (where site.RegularPages "Type" "blog") "RelPermalink" "ne" .RelPermalink) }}
+<section class="wrap more">
+  <h2 class="more-title">Читайте також</h2>
+  {{ range . }}{{ partial "post-row.html" . }}{{ end }}
+</section>
+{{ end }}
+{{ end }}

@@ -1,0 +1,70 @@
+# Налаштування редактора Pages CMS (app.pagescms.org)
+media:
+  input: assets/uploads
+  output: /uploads
+
+content:
+  - name: blog
+    label: Блог
+    type: collection
+    path: content/blog
+    exclude: [_index.md]
+    subfolders: false
+    filename:
+      template: '{primary}.md'
+      field: create
+    view:
+      primary: title
+      fields: [title, categories, date, draft]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Заголовок
+        type: string
+        required: true
+      - name: description
+        label: Короткий опис
+        description: Одне-два речення. Видно у списку статей, у Google і в соцмережах.
+        type: text
+        required: true
+      - name: date
+        label: Дата
+        description: Дата в майбутньому сховає статтю, сама вона в цей день не з'явиться.
+        type: date
+        required: true
+      - name: categories
+        label: Рубрика
+        type: select
+        required: true
+        options:
+          values:
+            - Новини STM AI
+            - Поради родинам
+            - Життя з порушенням зору
+            - Історії користувачів
+      - name: cover
+        label: Обкладинка
+        description: Горизонтальне фото JPG, PNG або WebP, від 1200 пікселів завширшки.
+        type: image
+      - name: cover_alt
+        label: Опис обкладинки
+        description: Що на фото. Цей текст почують незрячі читачі.
+        type: string
+      - name: audio
+        label: Аудіоверсія (MP3)
+        type: file
+      - name: author
+        label: Автор
+        type: string
+      - name: draft
+        label: Чернетка
+        description: Поки увімкнено, статті на сайті немає.
+        type: boolean
+        default: true
+      - name: body
+        label: Текст статті
+        type: rich-text
+
+settings:
+  content:
+    merge: true

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $title := cond (eq .Kind "page") (.Params.seo_title | default .Title) .Title }}
+{{- $desc := .Description | default site.Params.description }}
+<title>{{ $title }} · STM AI</title>
+<meta name="description" content="{{ $desc }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{- $og := "" }}
+{{- with .Params.cover }}{{ with resources.Get (strings.TrimPrefix "/" .) }}{{ if in (slice "jpeg" "png" "webp") .MediaType.SubType }}{{ $og = (. | images.Filter images.AutoOrient).Fill "1200x630 jpg q85" }}{{ end }}{{ end }}{{ end }}
+{{- if not $og }}{{ $og = (resources.Get "uploads/prystriy.webp").Fill "1200x630 jpg q85" }}{{ end }}
+<meta property="og:type" content="{{ cond (eq .Kind "page") "article" "website" }}">
+<meta property="og:site_name" content="STM AI">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $og.Permalink }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="Блог STM AI">
+{{- end }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@200..700&display=swap" rel="stylesheet">
+{{- with resources.Get "css/blog.css" | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}">
+{{- end }}
+{{- block "head" . }}{{ end }}
+</head>
+<body>
+<a class="skip" href="#main">Перейти до тексту</a>
+<header class="top">
+  <div class="wrap nav">
+    <a href="/" class="logo">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#2f7a5b"/><circle cx="9" cy="13" r="3" fill="#cdf3df"/><path d="M14 8.5q3 4.5 0 9M17.5 6q5 7 0 14" fill="none" stroke="#cdf3df" stroke-width="2" stroke-linecap="round"/></svg>
+      STM AI
+    </a>
+    <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav class="menu" id="menu" aria-label="Головне меню">
+      <a href="/#features">Можливості</a>
+      <a href="/#app">Додаток</a>
+      <a href="/#who">Для кого</a>
+      <a href="/#ai">Пристрій</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/blog/"{{ if eq .Type "blog" }} aria-current="true"{{ end }}>Блог</a>
+      <a href="/#preorder" class="cta-top">Передзамовлення</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{{ block "main" . }}{{ end }}
+</main>
+<footer>
+  <div class="wrap">© {{ now.Year }} STM AI (Sight the Moment) · <a href="https://t.me/m4liketh" target="_blank" rel="noopener">Telegram</a> · <a href="/privacy.html">Політика конфіденційності</a></div>
+</footer>
+<script>
+document.querySelector(".burger").addEventListener("click", function () {
+  var open = document.getElementById("menu").classList.toggle("open");
+  this.setAttribute("aria-expanded", open);
+});
+</script>
+</body>
+</html>

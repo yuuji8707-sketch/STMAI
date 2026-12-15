@@ -1,0 +1,26 @@
+# Після вибору адреси або власного домену змінити baseURL
+baseURL = "https://stm-ai.pages.dev/"
+locale = "uk"
+defaultContentLanguage = "uk"
+title = "STM AI"
+capitalizeListTitles = false
+titleCaseStyle = "none"
+timeZone = "Europe/Kyiv"
+disableKinds = ["taxonomy"]
+enableRobotsTXT = true
+
+[taxonomies]
+  category = "categories"
+
+[permalinks.term]
+  categories = "/blog/:slug/"
+
+[pagination]
+  pagerSize = 10
+
+# Текст пишуть свої редактори, тому HTML у статтях дозволено
+[markup.goldmark.renderer]
+  unsafe = true
+
+[params]
+  description = "Голосовий помічник для незрячих, слабозорих і літніх людей"
