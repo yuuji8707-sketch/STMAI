@@ -8,6 +8,7 @@
 <title>{{ $title }} · STM AI</title>
 <meta name="description" content="{{ $desc }}">
 <link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 {{ if and (eq .Kind "section") (not .RegularPages) }}<meta name="robots" content="noindex">{{ end }}
 {{- $og := "" }}
 {{- with .Params.cover }}{{ with resources.Get (strings.TrimPrefix "/" .) }}{{ if in (slice "jpeg" "png" "webp") .MediaType.SubType }}{{ $og = (. | images.Filter images.AutoOrient).Fill "1200x630 jpg q85" }}{{ end }}{{ end }}{{ end }}

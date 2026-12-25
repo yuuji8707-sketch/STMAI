@@ -1,0 +1,6 @@
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{{- range where .Pages "Kind" "ne" "404" }}{{ if and .Permalink (or .IsHome .IsPage .RegularPages) }}
+  <url><loc>{{ .Permalink }}</loc></url>{{ end }}{{ end }}
+  <url><loc>{{ "privacy" | absURL }}</loc></url>
+</urlset>

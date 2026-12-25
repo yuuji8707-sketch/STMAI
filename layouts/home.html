@@ -3,8 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STM AI — голосовий помічник для незрячих і літніх людей</title>
-<meta name="description" content="STM AI — портативний голосовий помічник з однією великою кнопкою для незрячих, слабозорих і літніх людей. Передзамовлення відкрите.">
+<title>STM AI — ШІ-пристрій для незрячих і літніх людей</title>
+<meta name="description" content="STM AI — портативний голосовий пристрій зі штучним інтелектом для незрячих, слабозорих і літніх людей. Одна велика кнопка, без екрана. Передзамовлення відкрите.">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+{{- $og := (resources.Get "uploads/prystriy.webp").Fill "1200x630 jpg q85" }}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STM AI">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="STM AI — ШІ-пристрій для незрячих і літніх людей">
+<meta property="og:description" content="STM AI — портативний голосовий пристрій зі штучним інтелектом для незрячих, слабозорих і літніх людей. Одна велика кнопка, без екрана. Передзамовлення відкрите.">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $og.Permalink }}">
+<meta name="twitter:card" content="summary_large_image">
+{{- $org := dict "@type" "Organization" "@id" (printf "%s#org" .Permalink) "name" "STM AI" "alternateName" (slice "STMAI" "Sight the Moment") "url" .Permalink "logo" ("favicon.svg" | absURL) "founder" (dict "@type" "Person" "name" "Євгеній Федоров") }}
+{{- $site := dict "@type" "WebSite" "name" "STM AI" "url" .Permalink "inLanguage" "uk" "publisher" (dict "@id" (printf "%s#org" .Permalink)) }}
+{{- $video := dict "@type" "VideoObject" "name" "Як працює STM AI, голосовий ШІ-пристрій для незрячих" "description" "Людина користується колонкою STM AI: натискає кнопку і говорить." "thumbnailUrl" ("demo-poster.jpg" | absURL) "contentUrl" ("demo.mp4" | absURL) "uploadDate" "2026-12-04T00:00:00+02:00" "duration" "PT11S" }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $org $site $video) | jsonify | safeJS }}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@200..700&display=swap" rel="stylesheet">
@@ -108,6 +123,18 @@
   .ai .side p{color:var(--muted);margin-bottom:16px}
   .ai .side a{font-size:14px;border-bottom:1px solid currentColor}
 
+  /* About */
+  .about{padding:88px 0}
+  .about .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:56px}
+  .about h2{font-weight:300;font-size:clamp(30px,4vw,46px);line-height:1.1;margin-bottom:20px}
+  .about p{color:var(--muted);font-size:17px;max-width:600px;margin-bottom:14px}
+  .about h3{font-weight:500;font-size:20px;margin-bottom:10px}
+  .about ul{list-style:none;border-top:1px solid var(--line)}
+  .about li{border-bottom:1px solid var(--line)}
+  .about li a{display:block;padding:12px 0;color:#2b4b8f}
+  .about li a:hover{text-decoration:underline;text-underline-offset:4px}
+  @media (max-width:860px){.about .wrap{grid-template-columns:1fr;gap:36px}}
+
   /* Blog */
   .news{padding:88px 0 8px}
   .news .wrap{display:grid;grid-template-columns:270px 1fr;gap:32px}
@@ -189,9 +216,9 @@
 
 <section class="hero">
   <div class="wrap">
-    <h1>Ваш голосовий помічник у повсякденному житті</h1>
+    <h1>ШІ-помічник для незрячих і літніх людей</h1>
     <div>
-      <p>Портативний пристрій, що відкриває нові можливості кожного дня</p>
+      <p>STM AI — портативний голосовий пристрій зі штучним інтелектом. Натисніть кнопку і запитайте.</p>
       <div class="btns">
         <a href="#demo" class="btn btn-light">Подивитися відео</a>
         <a href="#preorder" class="btn btn-ghost">Зробити передзамовлення</a>
@@ -292,7 +319,7 @@
 <section class="ai" id="ai">
   <div class="wrap">
     <div>
-      <h2>Ваш AI-<br>помічник</h2>
+      <h2>Ваш ШІ-<br>помічник</h2>
       <div class="side">
         <p>Компактний пристрій з великою кнопкою, яку легко знайти з першого дотику. Працює від акумулятора, тож його можна носити з кімнати в кімнату.</p>
         <a href="#preorder">Зробити передзамовлення</a>
@@ -304,6 +331,27 @@
         camera-orbit="-35deg 62deg 105%" interaction-prompt="none"
         shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral"></model-viewer>
       <p class="hint">3D-візуалізація концепту · покрутіть модель мишкою або пальцем</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <h2>Хто створив STM AI</h2>
+      <p>Пристрій розробив Євгеній Федоров, студент Львівської політехніки. Перший прототип він зробив для свого дідуся, якому через проблеми із зором важко користуватися смартфоном. Дідусь розібрався з колонкою за п'ять хвилин.</p>
+      <p>Потім були розмови з незрячими людьми, поради менторів бізнес-інкубатора YouthQuake і нова версія пристрою.</p>
+    </div>
+    <div>
+      <h3>Про нас пишуть</h3>
+      <ul>
+        <li><a href="https://lpnu.ua/news/student-marketoloh-lvivskoi-politekhniky-stvoryv-prystrii-zi-shtuchnym-intelektom-dlia" target="_blank" rel="noopener">Львівська політехніка</a></li>
+        <li><a href="https://dou.ua/lenta/news/lpnu-student-created-device-for-the-blind/" target="_blank" rel="noopener">DOU</a></li>
+        <li><a href="https://dev.ua/news/student-lvivskoi-politekhniky-stvoryv-holosovyi-shi-prystrii-dlia-liudei-iz-porushenniamy-zoru-1796737540" target="_blank" rel="noopener">dev.ua</a></li>
+        <li><a href="https://shotam.info/student-lvivskoi-politekhniky-rozrobyv-prystriy-zi-shi-dlia-nezriachykh-liudey/" target="_blank" rel="noopener">ШоТам</a></li>
+        <li><a href="https://zahid.espreso.tv/novyny-lviv-u-lvivskiy-politekhnitsi-student-stvoriv-golosovogo-shi-pomichnika-dlya-nezryachikh-lyudey" target="_blank" rel="noopener">Еспресо. Захід</a></li>
+        <li><a href="https://tvoemisto.tv/uk/news/15337-odna-knopka-zamist-smartfona-lvivskyy-student-rozrobyv-shi-pomichnyka-dlya-nezryachykh" target="_blank" rel="noopener">Твоє місто</a></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -331,6 +379,10 @@
   <div class="wrap">
     <h2>FAQ</h2>
     <p class="sub">Ласкаво просимо до відповідей</p>
+    <details>
+      <summary>Що таке STM AI?</summary>
+      <p>Це портативна колонка зі штучним інтелектом для незрячих, слабозорих і літніх людей. Екрана в неї немає: ви натискаєте велику кнопку, говорите і чуєте відповідь. На запитання відповідає ШІ Gemini від Google.</p>
+    </details>
     <details>
       <summary>Чи потрібен інтернет?</summary>
       <p>Так, для роботи пристрою завжди потрібне підключення до інтернету (Wi-Fi). Через нього помічник розуміє вашу мову, шукає відповіді, вмикає радіо й аудіокниги.</p>
